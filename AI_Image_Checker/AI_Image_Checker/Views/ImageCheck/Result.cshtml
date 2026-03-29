@@ -1,0 +1,40 @@
+@model AI_Image_Checker.Models.ImageClassificationResult
+
+@{
+    ViewBag.Title = "AI Result";
+}
+
+<h2>AI Result</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red"><b>Error:</b> @ViewBag.Error</p>
+
+    <pre>@ViewBag.Raw</pre>
+}
+else if (Model != null)
+{
+    <p><b>Selected category:</b> @ViewBag.SelectedType</p>
+
+    <p>
+        <b>AI predicted:</b>
+        <span style="font-weight:bold">@Model.predicted_label</span>
+    </p>
+
+    @if (!string.Equals(Model.predicted_label, ViewBag.SelectedType, StringComparison.OrdinalIgnoreCase))
+    {
+        <p style="color:orange; font-weight:bold">
+            ⚠ The image does NOT match the selected category.
+            Please double-check before using it.
+        </p>
+    }
+    else
+    {
+        <p style="color:green; font-weight:bold">
+            ✔ The image matches the selected category.
+        </p>
+    }
+}
+
+<br />
+<a asp-action="Index">⬅ Check another image</a>

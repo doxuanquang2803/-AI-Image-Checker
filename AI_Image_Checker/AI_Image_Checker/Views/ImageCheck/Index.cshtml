@@ -1,0 +1,36 @@
+@{
+    ViewBag.Title = "AI Image Checker";
+}
+
+<h2>AI Image Checker</h2>
+
+<form asp-action="Analyze"
+      asp-controller="ImageCheck"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div style="margin-bottom:10px">
+        <label><b>Image category:</b></label><br />
+
+        <select name="imageType" required>
+            <option value="">-- Select category --</option>
+            <option value="food">Food</option>
+            <option value="fashion">Fashion</option>
+            <option value="electronics">Electronics</option>
+            <option value="furniture">Furniture</option>
+            <option value="cosmetics">Cosmetics</option>
+            <option value="book">Book</option>
+            <option value="toy">Toy</option>
+            <option value="shoe">Shoe</option>
+            <option value="bag">Bag</option>
+            <option value="watch">Watch</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom:10px">
+        <label><b>Upload image:</b></label><br />
+        <input type="file" name="imageFile" accept="image/*" required />
+    </div>
+
+    <button type="submit">Analyze image</button>
+</form>

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/AI_Image_Checker.props" />
+</Project>
